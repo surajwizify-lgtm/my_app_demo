@@ -1,44 +1,44 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Stethoscope, Eye, Sparkles, User, ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import theme from '@/styles/theme'
 import SectionHeader from '@/components/common/SectionHeader'
+import dental from '@/assets/specialist/dental.png'
+import eyes from '@/assets/specialist/eyes.png'
+import skinCosmetics from '@/assets/specialist/skin-cosmetics.png'
+import gynea from '@/assets/specialist/gynea.png'
 
 const SPECIALTIES = [
     {
         id: 1,
         name: 'Dental',
         subtitle: 'Teeth & gum care',
-        icon: Stethoscope,
+        icon: dental,
         bg: '#e8f0fe',
-        color: '#1a3fa8',
         treatments: ['Braces', 'Root canal', 'Implants',],
     },
     {
         id: 2,
         name: 'Eyes',
         subtitle: 'Vision & eye care',
-        icon: Eye,
+        icon: eyes,
         bg: '#f3e8ff',
-        color: '#7e22ce',
         treatments: ['Cataract', 'Glaucoma', 'Lasik',],
     },
     {
         id: 3,
         name: 'Skin & Cosmetic',
         subtitle: 'Skin, hair & beauty',
-        icon: Sparkles,
+        icon: skinCosmetics,
         bg: '#ffe4e6',
-        color: '#be123c',
         treatments: ['Acne', 'Anti-aging', 'Hair loss',],
     },
     {
         id: 4,
         name: 'Gynecology',
         subtitle: "Women's health",
-        icon: User,
+        icon: gynea,
         bg: '#ccfbf1',
-        color: '#0f766e',
         treatments: ['Pregnancy', 'PCOS', 'Infertility',],
     },
 ]
@@ -58,7 +58,6 @@ export default function SpecialistsSection() {
             <div className="flex flex-col gap-3">
                 {SPECIALTIES.map((specialty) => {
                     const isExpanded = expandedId === specialty.id
-                    const Icon = specialty.icon
 
                     return (
                         <div
@@ -66,7 +65,7 @@ export default function SpecialistsSection() {
                             className="overflow-hidden rounded-2xl transition-all"
                             style={{
                                 backgroundColor: theme.colors.surface,
-                                border: `1px solid ${isExpanded ? theme.colors.border : theme.colors.border}`,
+                                border: `1px solid ${theme.colors.border}`,
                                 boxShadow: isExpanded ? theme.shadows.soft : 'none',
                             }}
                         >
@@ -77,9 +76,13 @@ export default function SpecialistsSection() {
                             >
                                 <div
                                     className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl"
-                                    style={{ backgroundColor: specialty.bg, color: specialty.color }}
+                                    style={{ backgroundColor: specialty.bg }}
                                 >
-                                    <Icon size={24} />
+                                    <img
+                                        src={specialty.icon}
+                                        alt={specialty.name}
+                                        className="h-10 w-10 object-contain"
+                                    />
                                 </div>
                                 <div className="flex-1">
                                     <h3 className="text-base font-bold" style={{ color: theme.colors.textPrimary }}>

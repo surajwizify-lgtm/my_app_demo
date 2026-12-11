@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { Star, MapPin, Phone, Navigation } from "lucide-react";
 import theme from "@/styles/theme";
+import getDirectionsIcon from "@/assets/hospital/get-directions.png";
+import callHospitalIcon from "@/assets/hospital/call-hospital.png";
 
 const HOSPITALS = [
     { id: 1, name: "City Care Hospital", rating: 4.8, location: "Downtown", specialties: ["Cardiology", "Neurology"], distance: "2.4 km" },
@@ -28,75 +29,74 @@ export default function HospitalListSection() {
                 </span>
             </div>
 
-            <div className="flex flex-col gap-2.5">
-                {HOSPITALS.map((h) => (
-                    <div
-                        key={h.id}
-                        onClick={() => navigate(`/hospitals/${h.id}`)}
-                        className="w-full cursor-pointer rounded-2xl p-3.5 active:scale-[0.98] transition-all"
-                        style={{
-                            backgroundColor: theme.colors.surface,
-                            border: `1px solid ${theme.colors.border}`,
-                            boxShadow: "0 4px 20px rgba(14,76,107,0.03)",
-                        }}
-                    >
-                        <div className="flex items-center justify-between mb-1">
-                            <h3 className="text-[15px] font-bold leading-tight" style={{ color: theme.colors.textPrimary }}>
-                                {h.name}
-                            </h3>
-                            <span className="text-[11px] font-bold flex items-center gap-0.5" style={{ color: theme.colors.accent }}>
-                                <Star size={11} fill={theme.colors.accent} color={theme.colors.accent} />
-                                {h.rating}
-                            </span>
-                        </div>
+            <div className="flex flex-col gap-3">
+                {HOSPITALS.map((h, index) => {
+                    const isFirst = index === 0;
+                    const ratingColor = h.rating >= 4 ? theme.colors.success : theme.colors.accent;
 
-                        <div className="flex items-center gap-1.5 text-[11px] flex-wrap mb-2.5" style={{ color: theme.colors.textSecondary }}>
-                            <MapPin size={11} className="shrink-0" />
-                            <span>{h.location}</span>
-                            <span style={{ color: theme.colors.border }}>|</span>
-                            <span className="font-semibold" style={{ color: theme.colors.secondary }}>{h.distance}</span>
-                            <span style={{ color: theme.colors.border }}>|</span>
-                            <span className="font-bold" style={{ color: theme.colors.success }}>Open</span>
-                        </div>
+                    return (
+                        <div
+                            key={h.id}
+                            onClick={() => navigate(`/hospitals/${h.id}`)}
+                            className="flex w-full cursor-pointer items-center rounded-2xl px-4 py-3 transition-all active:scale-[0.98]"
+                            style={{
+                                backgroundColor: isFirst ? theme.colors.surface : "#eef7dc",
+                                boxShadow: isFirst ? theme.shadows.soft : "none",
+                            }}
+                        >
+                            <div className="min-w-0 flex-1">
+                                <h3 className="truncate text-[14px] font-medium" style={{ color: theme.colors.textPrimary }}>
+                                    {h.name}
+                                </h3>
+                                <div className="mt-1.5 flex items-center">
+                                    <div className="flex flex-col items-center">
+                                        <span className="text-[24px] font-extrabold leading-none" style={{ color: theme.colors.textPrimary }}>
+                                            {h.distance.toUpperCase()}
+                                        </span>
+                                        <span className="mt-1 text-[9px]" style={{ color: theme.colors.textPrimary }}>
+                                            Distance from you
+                                        </span>
+                                    </div>
+                                    <span className="mx-3 h-8 w-px" style={{ backgroundColor: theme.colors.border }} />
+                                    <div className="flex flex-col items-center">
+                                        <span className="text-[24px] font-extrabold leading-none" style={{ color: ratingColor }}>
+                                            {h.rating.toFixed(1)}
+                                        </span>
+                                        <span className="mt-1 text-[9px]" style={{ color: theme.colors.textPrimary }}>
+                                            Rating
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
 
-                        <div className="flex items-center justify-between">
-                            <div className="flex gap-1.5 flex-wrap">
-                                {h.specialties.map((s) => (
-                                    <span
-                                        key={s}
-                                        className="rounded-md px-2 py-0.5 text-[10px] font-bold"
-                                        style={{
-                                            backgroundColor: theme.colors.background,
-                                            color: theme.colors.textSecondary,
-                                            border: `1px solid ${theme.colors.border}`,
-                                        }}
-                                    >
-                                        {s}
+                            <div className="ml-2 flex shrink-0 items-center">
+                                <button
+                                    type="button"
+                                    aria-label="Get directions"
+                                    onClick={(e) => { e.stopPropagation(); window.open("https://maps.google.com"); }}
+                                    className="flex w-[64px] flex-col items-center gap-1 transition-transform active:scale-95"
+                                >
+                                    <img src={getDirectionsIcon} alt="" className="h-11 w-auto object-contain" />
+                                    <span className="text-[9px] font-medium leading-tight" style={{ color: theme.colors.textPrimary }}>
+                                        Get Directions
                                     </span>
-                                ))}
-                            </div>
-
-                            <div className="flex gap-2 shrink-0">
-                                <button
-                                    type="button"
-                                    onClick={(e) => { e.stopPropagation(); window.open('tel:+911234567890'); }}
-                                    className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95 transition-transform"
-                                    style={{ backgroundColor: theme.colors.primaryLight, border: `1px solid ${theme.colors.border}` }}
-                                >
-                                    <Phone size={13} color={theme.colors.primary} />
                                 </button>
+                                <span className="mx-1.5 h-12 w-px" style={{ backgroundColor: theme.colors.border }} />
                                 <button
                                     type="button"
-                                    onClick={(e) => { e.stopPropagation(); window.open('https://maps.google.com'); }}
-                                    className="w-8 h-8 rounded-full flex items-center justify-center active:scale-95 transition-transform"
-                                    style={{ backgroundColor: theme.colors.primary }}
+                                    aria-label="Call hospital"
+                                    onClick={(e) => { e.stopPropagation(); window.open("tel:+911234567890"); }}
+                                    className="flex w-[64px] flex-col items-center gap-1 transition-transform active:scale-95"
                                 >
-                                    <Navigation size={13} color="#fff" />
+                                    <img src={callHospitalIcon} alt="" className="h-11 w-auto object-contain" />
+                                    <span className="text-[9px] font-medium leading-tight" style={{ color: theme.colors.textPrimary }}>
+                                        Call Hospital
+                                    </span>
                                 </button>
                             </div>
                         </div>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
         </div>
     );

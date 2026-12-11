@@ -1,17 +1,24 @@
-import { Heart, Brain, Wind, User, Bone, Baby } from 'lucide-react'
 import theme from '@/styles/theme'
 import SectionHeader from '@/components/common/SectionHeader'
+import ambulance from '@/assets/department/ambulance.png'
+import opd from '@/assets/department/opd.png'
+import pathLab from '@/assets/department/path-lab.png'
+import radiology from '@/assets/department/radiology.png'
+import pharmacy from '@/assets/department/pharmacy.png'
+import physiotherapy from '@/assets/department/physiotherapy.png'
+import { useNavigate, useNavigation } from 'react-router-dom'
 
 const departments = [
-    { label: 'Cardiology', icon: Heart, color: '#e5484d', bg: 'linear-gradient(145deg,#ffd9dc,#fff 130%)' },
-    { label: 'Neurology', icon: Brain, color: '#3f8a14', bg: 'linear-gradient(145deg,#dff2c4,#fff 130%)' },
-    { label: 'Pulmonology', icon: Wind, color: '#5b45d1', bg: 'linear-gradient(145deg,#e0dafb,#fff 130%)' },
-    { label: 'Gynecology', icon: User, color: '#0b84c4', bg: 'linear-gradient(145deg,#d1ecfa,#fff 130%)' },
-    { label: 'Orthopedics', icon: Bone, color: '#d4621f', bg: 'linear-gradient(145deg,#fddfc4,#fff 130%)' },
-    { label: 'Pediatrics', icon: Baby, color: '#0b8a7e', bg: 'linear-gradient(145deg,#cdf2ec,#fff 130%)' },
+    { label: 'Ambulance', icon: ambulance, bg: '#fbf2e3' },
+    { label: 'OPD', icon: opd, bg: '#d7f8ff' },
+    { label: 'Path Lab', icon: pathLab, bg: '#f4ffd7' },
+    { label: 'Radiology', icon: radiology, bg: '#f1effd' },
+    { label: 'Pharmacy', icon: pharmacy, bg: '#f1effd' },
+    { label: 'Physiotherapy', icon: physiotherapy, bg: '#fbf2e3' },
 ]
 
 export default function DepartmentsSection() {
+    const router = useNavigate();
     return (
         <div>
             <SectionHeader title="Departments" subtitle="Find a specialist by department" actionLabel="View all" onAction={() => { }} />
@@ -22,10 +29,10 @@ export default function DepartmentsSection() {
                     gap: theme.spacing.sm,
                 }}
             >
-                {departments.map(({ label, icon: Icon, color, bg }) => (
+                {departments.map(({ label, icon, bg }) => (
                     <div
                         key={label}
-                        onClick={() => { }}
+                        onClick={() => { router('/hospitals') }}
                         style={{
                             display: 'flex',
                             flexDirection: 'column',
@@ -43,14 +50,17 @@ export default function DepartmentsSection() {
                                 width: '56px',
                                 height: '56px',
                                 borderRadius: theme.borderRadius.md,
-                                background: bg,
+                                backgroundColor: bg,
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                color: color,
                             }}
                         >
-                            <Icon size={27} color={color} strokeWidth={1.9} />
+                            <img
+                                src={icon}
+                                alt={label}
+                                style={{ width: '40px', height: '40px', objectFit: 'contain' }}
+                            />
                         </div>
                         <span
                             style={{

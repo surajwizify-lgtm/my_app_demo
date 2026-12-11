@@ -1,36 +1,41 @@
 import { motion } from 'framer-motion'
 import theme from '@/styles/theme'
 import SectionHeader from '@/components/common/SectionHeader'
+import preventiveHealth from '@/assets/article/preventive-health.png'
+import cancerSurgery from '@/assets/article/cancer-surgery.png'
+import womenHealth from '@/assets/article/women-health.png'
+import mindNeurology from '@/assets/article/mind-neurology.png'
+import respiratoryHealth from '@/assets/article/respiratory-health.png'
 
 const categories = [
     {
         id: 1,
         title: 'Preventive',
-        image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=200&q=80',
+        image: preventiveHealth,
         borderColor: '#f43f5e'
     },
     {
         id: 2,
         title: 'Cancer',
-        image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=200&q=80',
+        image: cancerSurgery,
         borderColor: '#fdba74'
     },
     {
         id: 3,
         title: 'Women',
-        image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80',
+        image: womenHealth,
         borderColor: '#bfdbfe'
     },
     {
         id: 4,
         title: 'Mind',
-        image: 'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=200&q=80',
+        image: mindNeurology,
         borderColor: '#bbf7d0'
     },
     {
         id: 5,
         title: 'Lungs',
-        image: 'https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=200&q=80',
+        image: respiratoryHealth,
         borderColor: '#ddd6fe'
     },
 ]

@@ -2,48 +2,54 @@ import { motion } from 'framer-motion'
 import { ChevronRight } from 'lucide-react'
 import theme from '@/styles/theme'
 import SectionHeader from '@/components/common/SectionHeader'
+import preventiveHealth from '@/assets/article/preventive-health.png'
+import cancerSurgery from '@/assets/article/cancer-surgery.png'
+import womenHealth from '@/assets/article/women-health.png'
+import mindNeurology from '@/assets/article/mind-neurology.png'
+import respiratoryHealth from '@/assets/article/respiratory-health.png'
+import cardiacVascular from '@/assets/article/cardiac-vascular.png'
 
 const categories = [
     {
         id: 1,
         title: 'Preventive health',
         subtitle: 'Stay ahead of illness',
-        image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=200&q=80',
+        image: preventiveHealth,
         borderColor: '#0b84c4'
     },
     {
         id: 2,
         title: 'Cancer & surgery',
         subtitle: 'Care and recovery',
-        image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=200&q=80',
+        image: cancerSurgery,
         borderColor: '#d97706'
     },
     {
         id: 3,
         title: 'Women health',
         subtitle: 'Every stage of life',
-        image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80',
+        image: womenHealth,
         borderColor: '#2563eb'
     },
     {
         id: 4,
         title: 'Mind & neurology',
         subtitle: 'Brain and nerve health',
-        image: 'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=200&q=80',
+        image: mindNeurology,
         borderColor: '#16a34a'
     },
     {
         id: 5,
         title: 'Lungs & breathing',
         subtitle: 'Respiratory wellness',
-        image: 'https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=200&q=80',
+        image: respiratoryHealth,
         borderColor: '#7c3aed'
     },
     {
         id: 6,
         title: 'Heart care',
         subtitle: 'Cardio and beyond',
-        image: 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=200&q=80',
+        image: cardiacVascular,
         borderColor: '#e11d48'
     },
 ]
